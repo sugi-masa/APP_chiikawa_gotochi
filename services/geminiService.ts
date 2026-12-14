@@ -1,8 +1,11 @@
 
 import { GoogleGenAI, Type } from "@google/genai";
 
-// Initialize with process.env.API_KEY directly as per guidelines
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Lazily initialize: constructing GoogleGenAI without an API key throws
+// in the browser, which would white-screen the whole app on hosts where
+// no key is configured (e.g. GitHub Pages). AI suggestions are optional.
+const getAi = (): GoogleGenAI | null =>
+  process.env.API_KEY ? new GoogleGenAI({ apiKey: process.env.API_KEY }) : null;
 
 export interface SuggestedGoods {
   name: string;
@@ -10,7 +13,8 @@ export interface SuggestedGoods {
 }
 
 export const suggestGoodsForPrefecture = async (prefectureName: string): Promise<SuggestedGoods[]> => {
-  if (!process.env.API_KEY) return [];
+  const ai = getAi();
+  if (!ai) return [];
 
   try {
     const response = await ai.models.generateContent({
