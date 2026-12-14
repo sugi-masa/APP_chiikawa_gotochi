@@ -25,3 +25,6 @@ dist-ssr
 
 # Generated PWA icons (rebuilt by scripts/generate-icons.mjs)
 public/icons/*.png
+
+# AI Studio prompt history (do not publish)
+migrated_prompt_history/
