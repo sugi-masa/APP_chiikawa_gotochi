@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ご当地コレクター</string>
+    <string name="title_activity_main">ご当地コレクター</string>
+    <string name="package_name">jp.local.goods.collector</string>
+    <string name="custom_url_scheme">jp.local.goods.collector</string>
+</resources>

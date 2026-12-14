@@ -1,0 +1,5 @@
+{
+  "name": "Local Goods Collector",
+  "description": "A comprehensive tracking application for regional merchandise (Chiikawa, Hachiware, Usagi) across all 47 Japanese prefectures, featuring SQL-compatible data management and AI-powered goods suggestions.",
+  "requestFramePermissions": []
+}
