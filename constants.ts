@@ -204,3 +204,24 @@ export const CHARACTER_LABELS: Record<string, { label: string, color: string, ac
   hachiware: { label: 'ハチワレ', color: 'bg-blue-100 border-blue-300', activeColor: 'bg-blue-500' },
   usagi: { label: 'うさぎ', color: 'bg-yellow-100 border-yellow-300', activeColor: 'bg-yellow-500' },
 };
+
+/**
+ * 株式会社API 公式「ご当地 ちいかわ（主要取扱店舗）」の地域別ページ。
+ * 公式画像は無断転載・無断使用が禁止されているため、画像は埋め込まず
+ * モチーフ・取扱店舗の確認は公式ページへのリンクで誘導する。
+ */
+export const OFFICIAL_REGION_URLS: Record<string, string> = {
+  '北海道': 'https://www.jp-api.com/contents/NOD50/542551.html',
+  '東北': 'https://www.jp-api.com/contents/NOD50/542551.html',
+  '関東': 'https://www.jp-api.com/contents/NOD50/542552.html',
+  '中部': 'https://www.jp-api.com/contents/NOD50/542553.html',
+  '近畿': 'https://www.jp-api.com/contents/NOD50/542554.html',
+  '中国': 'https://www.jp-api.com/contents/NOD50/542555.html',
+  '四国': 'https://www.jp-api.com/contents/NOD50/542555.html',
+  '九州': 'https://www.jp-api.com/contents/NOD50/542556.html',
+  '沖縄': 'https://www.jp-api.com/contents/NOD50/542556.html',
+  'その他': 'https://www.jp-api.com/contents/NOD50/542557.html',
+};
+
+export const officialUrlForPrefecture = (prefecture: Prefecture): string | undefined =>
+  OFFICIAL_REGION_URLS[prefecture.region];

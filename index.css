@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --sat: env(safe-area-inset-top);
+  --sar: env(safe-area-inset-right);
+  --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left);
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+    "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  padding: var(--sat) var(--sar) var(--sab) var(--sal);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pb-safe {
+  padding-bottom: var(--sab);
+}
+
+/* PWA standalone mode tweaks */
+@media (display-mode: standalone) {
+  header {
+    padding-top: 1rem;
+  }
+}

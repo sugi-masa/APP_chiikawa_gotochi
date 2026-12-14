@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated PWA icons (rebuilt by scripts/generate-icons.mjs)
+public/icons/*.png

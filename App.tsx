@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { INITIAL_GOODS, CHARACTER_LABELS, PREFECTURES } from './constants';
+import { INITIAL_GOODS, CHARACTER_LABELS, PREFECTURES, officialUrlForPrefecture } from './constants';
 import { GoodsType, CharacterType, Prefecture, DetailedStats } from './types';
 import { PrefectureList } from './components/PrefectureList';
 import { CollectionProgress } from './components/CollectionProgress';
@@ -29,8 +29,14 @@ import {
   Info,
   CheckCircle2,
   Download,
-  Zap
+  Zap,
+  ExternalLink
 } from 'lucide-react';
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
 
 const App: React.FC = () => {
   const [goods, setGoods] = useState<GoodsType[]>(() => {
@@ -54,6 +60,23 @@ const App: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<'all' | 'unowned'>('all');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
+
+  const handleInstall = async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    const choice = await installPrompt.userChoice;
+    if (choice.outcome === 'accepted') setInstallPrompt(null);
+  };
 
   const handleExportJson = () => {
     const data = { goods, collection, version: '3.0', timestamp: new Date().toISOString() };
@@ -141,6 +164,22 @@ const App: React.FC = () => {
       hachiware: calc(goods, 'hachiware'),
       usagi: calc(goods, 'usagi'),
     };
+  }, [goods, collection]);
+
+  const prefectureStats = useMemo(() => {
+    const stats: Record<number, { owned: number; total: number }> = {};
+    PREFECTURES.forEach((p) => { stats[p.id] = { owned: 0, total: 0 }; });
+    goods.forEach((g) => {
+      const entry = stats[g.prefectureId] ?? (stats[g.prefectureId] = { owned: 0, total: 0 });
+      entry.total += 3;
+      const chars = collection[g.id];
+      if (chars) {
+        if (chars.chiikawa) entry.owned++;
+        if (chars.hachiware) entry.owned++;
+        if (chars.usagi) entry.owned++;
+      }
+    });
+    return stats;
   }, [goods, collection]);
 
   const filteredGoods = useMemo(() => {
@@ -283,6 +322,11 @@ class MainActivity : AppCompatActivity() {
             <h1 className="text-lg font-black text-gray-900 tracking-tight">ご当地コレクター</h1>
           </div>
           <div className="flex items-center gap-1">
+            {installPrompt && (
+              <button onClick={handleInstall} className="flex items-center gap-1 px-3 py-2 mr-1 bg-indigo-600 text-white text-xs font-bold rounded-xl shadow-md shadow-indigo-100 hover:bg-indigo-500 transition-all">
+                <Download size={14}/> アプリをインストール
+              </button>
+            )}
             <button onClick={() => setShowAndroidGuide(true)} className="p-2 text-gray-400 hover:text-indigo-600" title="Android完全アプリ化"><Smartphone size={20}/></button>
             <button onClick={() => setShowSql(true)} className="p-2 text-gray-400 hover:text-indigo-600"><Database size={20}/></button>
             <button onClick={() => setShowSettings(true)} className="p-2 text-gray-400 hover:text-indigo-600"><Settings2 size={20}/></button>
@@ -296,7 +340,7 @@ class MainActivity : AppCompatActivity() {
             <CollectionProgress detailedStats={detailedStats} />
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
               <h3 className="text-lg font-bold mb-4 flex items-center gap-2"><MapPin size={20} className="text-indigo-600"/>地域選択</h3>
-              <PrefectureList onSelect={setSelectedPrefecture} selectedId={selectedPrefecture?.id} />
+              <PrefectureList onSelect={setSelectedPrefecture} selectedId={selectedPrefecture?.id} stats={prefectureStats} />
             </div>
           </div>
 
@@ -325,6 +369,17 @@ class MainActivity : AppCompatActivity() {
                   {isAiLoading ? <Loader2 className="animate-spin" size={16}/> : <Sparkles size={16}/>}
                   AIでグッズを提案
                 </button>
+                {officialUrlForPrefecture(selectedPrefecture) && (
+                  <a
+                    href={officialUrlForPrefecture(selectedPrefecture)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full bg-white/10 hover:bg-white/20 text-white py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all"
+                  >
+                    <ExternalLink size={14}/>
+                    公式でモチーフ・取扱店舗を見る（株式会社API）
+                  </a>
+                )}
               </div>
             )}
 
