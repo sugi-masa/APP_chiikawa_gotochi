@@ -55,3 +55,23 @@ npm run sync:official   # scripts/sync-official.mjs
 ```
 
 取得に失敗した場合や件数が極端に少ない場合は、既存データを上書きせず終了します。
+
+## GitHub Gist 同期（端末間の所持データ同期）
+
+所持データを非公開 GitHub Gist（`chiikawa-collection.json`）に保存し、
+複数端末で同期できます。同期方式は last-write-wins（新しい方を採用）で、
+変更時は自動でアップロード、起動時・画面復帰時に自動で取得します。
+
+### 最初の手順
+
+1. [トークン作成ページ](https://github.com/settings/tokens/new?scopes=gist&description=chiikawa-collector)
+   で **gist 権限のみの classic トークン**を作成する
+   （fine-grained トークンは Gist API 非対応のため使えません）。
+2. アプリ右上の設定（歯車）→「GitHub Gist 同期」にトークンを貼り付けて
+   「接続して同期」を押す。同期用 Gist が無ければ自動で作成されます。
+3. 別の端末でも同じトークンを入力して接続すれば、同じ Gist が自動で
+   見つかって同期されます。
+
+初回接続時にクラウドと端末の両方に所持データがある場合は、
+どちらを使うか確認ダイアログが出ます。トークンは端末の localStorage に
+のみ保存され、リポジトリや Gist 本体には含まれません。

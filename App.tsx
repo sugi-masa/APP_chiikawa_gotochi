@@ -7,6 +7,15 @@ import { CollectionProgress } from './components/CollectionProgress';
 import { suggestGoodsForPrefecture } from './services/geminiService';
 import { generateSQL } from './services/sqlExporter';
 import officialData from './data/official-goods.json';
+import {
+  SyncPayload,
+  TOKEN_CREATE_URL,
+  createCollectionGist,
+  decideSync,
+  fetchSyncPayload,
+  findCollectionGist,
+  pushSyncPayload,
+} from './services/gistSync';
 import { 
   MapPin, 
   Sparkles, 
@@ -133,6 +142,25 @@ const App: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
+  // --- GitHub Gist 同期 ---
+  const [gistToken, setGistToken] = useState<string>(() => localStorage.getItem('local-goods-gist-token') || '');
+  const [gistId, setGistId] = useState<string>(() => localStorage.getItem('local-goods-gist-id') || '');
+  const [gistTokenInput, setGistTokenInput] = useState('');
+  const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'error'>('idle');
+  const [syncError, setSyncError] = useState('');
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
+  const [localUpdatedAt, setLocalUpdatedAt] = useState<string | null>(
+    () => localStorage.getItem('local-goods-updated-at'),
+  );
+  const goodsRef = useRef(goods);
+  goodsRef.current = goods;
+  const collectionRef = useRef(collection);
+  collectionRef.current = collection;
+  const localUpdatedAtRef = useRef(localUpdatedAt);
+  localUpdatedAtRef.current = localUpdatedAt;
+  const suppressSyncRef = useRef(0);
+  const pushTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEffect(() => {
     const handler = (e: Event) => {
       e.preventDefault();
@@ -148,6 +176,169 @@ const App: React.FC = () => {
     const choice = await installPrompt.userChoice;
     if (choice.outcome === 'accepted') setInstallPrompt(null);
   };
+
+  const buildSyncPayload = (updatedAt: string): SyncPayload => ({
+    version: 1,
+    updatedAt,
+    goods: goodsRef.current,
+    collection: collectionRef.current,
+    deletedIds: [...loadDeletedIds()],
+  });
+
+  const hasOwnedData = (col: Record<string, Record<CharacterType, boolean>>) =>
+    Object.values(col).some((chars) => chars.chiikawa || chars.hachiware || chars.usagi);
+
+  const applyRemotePayload = (payload: SyncPayload) => {
+    suppressSyncRef.current += 1;
+    localStorage.setItem(DELETED_KEY, JSON.stringify(payload.deletedIds));
+    setGoods(mergeOfficialGoods(payload.goods, new Set(payload.deletedIds)));
+    setCollection(payload.collection);
+    setLocalUpdatedAt(payload.updatedAt);
+    localStorage.setItem('local-goods-updated-at', payload.updatedAt);
+  };
+
+  const markSynced = () => {
+    setSyncStatus('idle');
+    setSyncError('');
+    setLastSyncedAt(new Date().toISOString());
+  };
+
+  const markSyncError = (err: unknown) => {
+    setSyncStatus('error');
+    setSyncError(err instanceof Error ? err.message : '同期に失敗しました');
+  };
+
+  /** last-write-wins で pull / push を判定して同期する */
+  const syncWithGist = async (token: string, id: string) => {
+    const remote = await fetchSyncPayload(token, id);
+    const decision = decideSync(localUpdatedAtRef.current, remote?.updatedAt ?? null);
+    if (decision === 'pull' && remote) {
+      applyRemotePayload(remote);
+    } else if (decision === 'push') {
+      const updatedAt = localUpdatedAtRef.current || new Date().toISOString();
+      await pushSyncPayload(token, id, buildSyncPayload(updatedAt));
+      if (!localUpdatedAtRef.current) {
+        setLocalUpdatedAt(updatedAt);
+        localStorage.setItem('local-goods-updated-at', updatedAt);
+      }
+    }
+    markSynced();
+  };
+
+  const handleConnectGist = async () => {
+    const token = gistTokenInput.trim() || gistToken;
+    if (!token) {
+      setSyncStatus('error');
+      setSyncError('トークンを入力してください');
+      return;
+    }
+    setSyncStatus('syncing');
+    setSyncError('');
+    try {
+      let id = await findCollectionGist(token);
+      if (!id) {
+        const updatedAt = new Date().toISOString();
+        id = await createCollectionGist(token, buildSyncPayload(updatedAt));
+        setLocalUpdatedAt(updatedAt);
+        localStorage.setItem('local-goods-updated-at', updatedAt);
+        markSynced();
+      } else {
+        const remote = await fetchSyncPayload(token, id);
+        const firstConnect = !localStorage.getItem('local-goods-gist-id');
+        if (
+          firstConnect &&
+          remote &&
+          hasOwnedData(remote.collection) &&
+          hasOwnedData(collectionRef.current)
+        ) {
+          const useCloud = window.confirm(
+            'クラウド（Gist）に既存データがあります。\nOK: クラウドのデータを読み込む\nキャンセル: 現在のデータをアップロードして上書きする',
+          );
+          if (useCloud) {
+            applyRemotePayload(remote);
+          } else {
+            const updatedAt = new Date().toISOString();
+            await pushSyncPayload(token, id, buildSyncPayload(updatedAt));
+            setLocalUpdatedAt(updatedAt);
+            localStorage.setItem('local-goods-updated-at', updatedAt);
+          }
+          markSynced();
+        } else {
+          await syncWithGist(token, id);
+        }
+      }
+      setGistToken(token);
+      setGistId(id);
+      setGistTokenInput('');
+      localStorage.setItem('local-goods-gist-token', token);
+      localStorage.setItem('local-goods-gist-id', id);
+    } catch (err) {
+      markSyncError(err);
+    }
+  };
+
+  const handleDisconnectGist = () => {
+    setGistToken('');
+    setGistId('');
+    setGistTokenInput('');
+    setSyncStatus('idle');
+    setSyncError('');
+    setLastSyncedAt(null);
+    localStorage.removeItem('local-goods-gist-token');
+    localStorage.removeItem('local-goods-gist-id');
+  };
+
+  const handleManualSync = async () => {
+    if (!gistToken || !gistId) return;
+    setSyncStatus('syncing');
+    setSyncError('');
+    try {
+      await syncWithGist(gistToken, gistId);
+    } catch (err) {
+      markSyncError(err);
+    }
+  };
+
+  // 起動時・focus時・オンライン復帰時に pull（LWW判定）する
+  useEffect(() => {
+    if (!gistToken || !gistId) return;
+    const run = () => {
+      syncWithGist(gistToken, gistId).catch(markSyncError);
+    };
+    run();
+    window.addEventListener('focus', run);
+    window.addEventListener('online', run);
+    return () => {
+      window.removeEventListener('focus', run);
+      window.removeEventListener('online', run);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gistToken, gistId]);
+
+  // ローカル変更を記録し、デバウンスして自動pushする
+  const isFirstChangeRef = useRef(true);
+  useEffect(() => {
+    if (isFirstChangeRef.current) {
+      isFirstChangeRef.current = false;
+      return;
+    }
+    if (suppressSyncRef.current > 0) {
+      suppressSyncRef.current -= 1;
+      return;
+    }
+    const updatedAt = new Date().toISOString();
+    setLocalUpdatedAt(updatedAt);
+    localStorage.setItem('local-goods-updated-at', updatedAt);
+    if (!gistToken || !gistId) return;
+    if (pushTimerRef.current) clearTimeout(pushTimerRef.current);
+    pushTimerRef.current = setTimeout(() => {
+      setSyncStatus('syncing');
+      pushSyncPayload(gistToken, gistId, buildSyncPayload(updatedAt))
+        .then(markSynced)
+        .catch(markSyncError);
+    }, 2000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [goods, collection]);
 
   const handleExportJson = () => {
     const data = { goods, collection, version: '3.0', timestamp: new Date().toISOString() };
@@ -570,12 +761,64 @@ class MainActivity : AppCompatActivity() {
 
       {showSettings && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-md">
-          <div className="bg-white rounded-[2rem] shadow-2xl w-full max-w-md p-6 space-y-6">
+          <div className="bg-white rounded-[2rem] shadow-2xl w-full max-w-md p-6 space-y-6 max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center">
               <h3 className="text-xl font-black">設定・データ管理</h3>
               <button onClick={() => setShowSettings(false)}><X size={20}/></button>
             </div>
             
+            <div className="space-y-3">
+              <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">GitHub Gist 同期</p>
+              <p className="text-[11px] text-gray-500 leading-relaxed">
+                所持データを非公開Gistに保存して端末間で同期します。まず
+                <a href={TOKEN_CREATE_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-600 underline mx-1">
+                  トークン作成ページ
+                </a>
+                で <span className="font-bold">gist 権限のみの classic トークン</span>を作成してください
+                （fine-grained トークンは Gist API 非対応です）。トークンはこの端末の
+                localStorage にのみ保存されます。
+              </p>
+              {gistToken && gistId ? (
+                <>
+                  <p className="text-xs text-gray-600">
+                    状態:{' '}
+                    {syncStatus === 'syncing'
+                      ? '同期中…'
+                      : syncStatus === 'error'
+                        ? `エラー: ${syncError}`
+                        : lastSyncedAt
+                          ? `接続済み（最終同期 ${new Date(lastSyncedAt).toLocaleString('ja-JP')}）`
+                          : '接続済み'}
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button onClick={handleManualSync} disabled={syncStatus === 'syncing'} className="bg-indigo-600 text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50">
+                      <Share2 size={16}/> 今すぐ同期
+                    </button>
+                    <button onClick={handleDisconnectGist} className="bg-gray-100 text-gray-600 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                      <X size={16}/> 切断
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <input
+                    type="password"
+                    value={gistTokenInput}
+                    onChange={(e) => setGistTokenInput(e.target.value)}
+                    placeholder="GitHub トークン（ghp_…）"
+                    autoComplete="off"
+                    className="w-full px-4 py-3 bg-gray-50 rounded-xl text-sm outline-none"
+                  />
+                  {syncStatus === 'error' && (
+                    <p className="text-xs text-red-600">エラー: {syncError}</p>
+                  )}
+                  <button onClick={handleConnectGist} disabled={syncStatus === 'syncing'} className="w-full bg-indigo-600 text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50">
+                    <Share2 size={16}/> {syncStatus === 'syncing' ? '接続中…' : '接続して同期'}
+                  </button>
+                </>
+              )}
+            </div>
+
             <div className="space-y-3">
               <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">共有</p>
               <button onClick={handleShare} className="w-full bg-indigo-600 text-white py-4 rounded-2xl font-black flex items-center justify-center gap-3">
