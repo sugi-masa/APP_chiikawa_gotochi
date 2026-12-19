@@ -22,8 +22,9 @@ PWAアイコン（PNG）は `scripts/generate-icons.mjs` が Node 標準ライ�
 
 1. `npm run build` した `dist/` を **HTTPS** で配信する（Service Worker の要件）。
    - 例: GitHub Pages、Cloudflare Pages、Netlify など。
-   - このリポジトリは private のため、GitHub Pages を使う場合はプランによって
-     public 化が必要になることがあります。公開範囲は要確認です。
+   - このリポジトリは GitHub Pages で公開中です:
+     https://sugi-masa.github.io/APP_chiikawa_gotochi/
+     （main への push で自動ビルド＆デプロイ）
 2. スマホのブラウザで開き、「ホーム画面に追加」／「アプリをインストール」を選ぶ。
    - インストール可能な環境では、ヘッダーにも「アプリをインストール」ボタンが出ます。
 
@@ -36,4 +37,21 @@ Capacitor での Android アプリ化（`npm run cap:sync`）も従来どおり�
 リンクが表示されます。モチーフや取扱店舗の最新情報はそちらで確認してください。
 
 公式サイトでは画像等の無断転載・無断使用が禁止されているため、本アプリでは公式画像を
-埋め込まず、リンクでの誘導のみとしています。アプリのアイコンも自作の抽象デザインです。
+埋め込まず、モチーフ名（事実情報）と公式ページへのリンクのみを使っています。
+アプリのアイコンも自作の抽象デザインです。
+
+### 月次自動更新
+
+公式のモチーフ一覧は、毎月1日に GitHub Actions
+（`.github/workflows/sync-official.yml`）が自動で取得し、
+`data/official-goods.json` を更新して再デプロイします。
+アプリ起動時に公式一覧が手元の一覧へマージされ、新しいモチーフだけが追加されます
+（既存アイテム・所持状態は保持。削除した公式アイテムは復活しません）。
+
+手動で同期する場合は次を実行してください。
+
+```bash
+npm run sync:official   # scripts/sync-official.mjs
+```
+
+取得に失敗した場合や件数が極端に少ない場合は、既存データを上書きせず終了します。

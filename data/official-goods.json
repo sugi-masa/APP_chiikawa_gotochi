@@ -1,0 +1,942 @@
+{
+  "updatedAt": "2026-12-20",
+  "source": "https://www.jp-api.com/contents/NOD49/",
+  "items": [
+    {
+      "id": "official-1-810656c5",
+      "prefectureId": 1,
+      "name": "くま",
+      "category": "公式"
+    },
+    {
+      "id": "official-1-8a1e0d7d",
+      "prefectureId": 1,
+      "name": "さっぽろテレビ塔",
+      "category": "公式"
+    },
+    {
+      "id": "official-1-555346bf",
+      "prefectureId": 1,
+      "name": "シマエナガ",
+      "category": "公式"
+    },
+    {
+      "id": "official-1-9ace9ace",
+      "prefectureId": 1,
+      "name": "メロン",
+      "category": "公式"
+    },
+    {
+      "id": "official-1-8f4e9bf2",
+      "prefectureId": 1,
+      "name": "ラベンダー",
+      "category": "公式"
+    },
+    {
+      "id": "official-1-d224c5ba",
+      "prefectureId": 1,
+      "name": "小樽運河",
+      "category": "公式"
+    },
+    {
+      "id": "official-1-6734ccb4",
+      "prefectureId": 1,
+      "name": "函館の夜景",
+      "category": "公式"
+    },
+    {
+      "id": "official-1-6a4be2ca",
+      "prefectureId": 1,
+      "name": "北海道",
+      "category": "公式"
+    },
+    {
+      "id": "official-2-856b8a14",
+      "prefectureId": 2,
+      "name": "ねぶた祭",
+      "category": "公式"
+    },
+    {
+      "id": "official-2-4a3d7f6a",
+      "prefectureId": 2,
+      "name": "りんご",
+      "category": "公式"
+    },
+    {
+      "id": "official-3-c093a28e",
+      "prefectureId": 3,
+      "name": "わんこそば",
+      "category": "公式"
+    },
+    {
+      "id": "official-3-3fe8f552",
+      "prefectureId": 3,
+      "name": "銀河鉄道",
+      "category": "公式"
+    },
+    {
+      "id": "official-4-98b86163",
+      "prefectureId": 4,
+      "name": "こけし",
+      "category": "公式"
+    },
+    {
+      "id": "official-4-7846f0d5",
+      "prefectureId": 4,
+      "name": "伊達政宗",
+      "category": "公式"
+    },
+    {
+      "id": "official-4-f058590a",
+      "prefectureId": 4,
+      "name": "笹かま",
+      "category": "公式"
+    },
+    {
+      "id": "official-5-5b605366",
+      "prefectureId": 5,
+      "name": "なまはげ",
+      "category": "公式"
+    },
+    {
+      "id": "official-5-ed9036b0",
+      "prefectureId": 5,
+      "name": "竿燈まつり",
+      "category": "公式"
+    },
+    {
+      "id": "official-5-339c9bd4",
+      "prefectureId": 5,
+      "name": "秋田犬",
+      "category": "公式"
+    },
+    {
+      "id": "official-6-aa271c14",
+      "prefectureId": 6,
+      "name": "さくらんぼ",
+      "category": "公式"
+    },
+    {
+      "id": "official-6-b22e1d5d",
+      "prefectureId": 6,
+      "name": "だだちゃ豆",
+      "category": "公式"
+    },
+    {
+      "id": "official-6-2485abbd",
+      "prefectureId": 6,
+      "name": "花笠",
+      "category": "公式"
+    },
+    {
+      "id": "official-6-e167e103",
+      "prefectureId": 6,
+      "name": "米沢牛",
+      "category": "公式"
+    },
+    {
+      "id": "official-7-ec145f67",
+      "prefectureId": 7,
+      "name": "ハワイアン",
+      "category": "公式"
+    },
+    {
+      "id": "official-7-6faa32d1",
+      "prefectureId": 7,
+      "name": "赤べこ",
+      "category": "公式"
+    },
+    {
+      "id": "official-7-724b1dad",
+      "prefectureId": 7,
+      "name": "桃",
+      "category": "公式"
+    },
+    {
+      "id": "official-7-a4793232",
+      "prefectureId": 7,
+      "name": "白虎隊",
+      "category": "公式"
+    },
+    {
+      "id": "official-8-8e101dfc",
+      "prefectureId": 8,
+      "name": "黄門様",
+      "category": "公式"
+    },
+    {
+      "id": "official-8-c3484246",
+      "prefectureId": 8,
+      "name": "水戸納豆",
+      "category": "公式"
+    },
+    {
+      "id": "official-9-c1f8a727",
+      "prefectureId": 9,
+      "name": "スカイベリー",
+      "category": "公式"
+    },
+    {
+      "id": "official-9-f55c31d3",
+      "prefectureId": 9,
+      "name": "関東・栃木レモン",
+      "category": "公式"
+    },
+    {
+      "id": "official-9-797a1685",
+      "prefectureId": 9,
+      "name": "三猿",
+      "category": "公式"
+    },
+    {
+      "id": "official-9-e341d4b0",
+      "prefectureId": 9,
+      "name": "藤の花",
+      "category": "公式"
+    },
+    {
+      "id": "official-10-86f3faa1",
+      "prefectureId": 10,
+      "name": "だるま",
+      "category": "公式"
+    },
+    {
+      "id": "official-10-b6e56a78",
+      "prefectureId": 10,
+      "name": "焼きまんじゅう",
+      "category": "公式"
+    },
+    {
+      "id": "official-10-3dcdfcc1",
+      "prefectureId": 10,
+      "name": "草津温泉",
+      "category": "公式"
+    },
+    {
+      "id": "official-11-71dc3ce6",
+      "prefectureId": 11,
+      "name": "さつまいも",
+      "category": "公式"
+    },
+    {
+      "id": "official-11-070e96fd",
+      "prefectureId": 11,
+      "name": "深谷ねぎ",
+      "category": "公式"
+    },
+    {
+      "id": "official-12-6b965d1b",
+      "prefectureId": 12,
+      "name": "行徳みこし",
+      "category": "公式"
+    },
+    {
+      "id": "official-12-841ecf86",
+      "prefectureId": 12,
+      "name": "落花生",
+      "category": "公式"
+    },
+    {
+      "id": "official-12-87526859",
+      "prefectureId": 12,
+      "name": "梨",
+      "category": "公式"
+    },
+    {
+      "id": "official-13-30b1af3a",
+      "prefectureId": 13,
+      "name": "スカイツリー",
+      "category": "公式"
+    },
+    {
+      "id": "official-13-b194344e",
+      "prefectureId": 13,
+      "name": "東京タワー",
+      "category": "公式"
+    },
+    {
+      "id": "official-13-8b7acbcd",
+      "prefectureId": 13,
+      "name": "東京パンダ",
+      "category": "公式"
+    },
+    {
+      "id": "official-13-ea951fc1",
+      "prefectureId": 13,
+      "name": "東京駅 丸の内駅舎",
+      "category": "公式"
+    },
+    {
+      "id": "official-13-4f3e82d6",
+      "prefectureId": 13,
+      "name": "雷門",
+      "category": "公式"
+    },
+    {
+      "id": "official-14-ee5726d6",
+      "prefectureId": 14,
+      "name": "横浜 カンフー",
+      "category": "公式"
+    },
+    {
+      "id": "official-14-0b964aa7",
+      "prefectureId": 14,
+      "name": "横浜 金の豚",
+      "category": "公式"
+    },
+    {
+      "id": "official-14-906e8489",
+      "prefectureId": 14,
+      "name": "鎌倉 大仏さま",
+      "category": "公式"
+    },
+    {
+      "id": "official-14-3251399e",
+      "prefectureId": 14,
+      "name": "寄木細工",
+      "category": "公式"
+    },
+    {
+      "id": "official-14-53e28116",
+      "prefectureId": 14,
+      "name": "大涌谷 黒たまご",
+      "category": "公式"
+    },
+    {
+      "id": "official-14-2e0e703b",
+      "prefectureId": 14,
+      "name": "箱根温泉まんじゅう",
+      "category": "公式"
+    },
+    {
+      "id": "official-15-9cefa054",
+      "prefectureId": 15,
+      "name": "トキ",
+      "category": "公式"
+    },
+    {
+      "id": "official-15-501bc764",
+      "prefectureId": 15,
+      "name": "笹団子",
+      "category": "公式"
+    },
+    {
+      "id": "official-16-8d54ce49",
+      "prefectureId": 16,
+      "name": "ホタルイカ",
+      "category": "公式"
+    },
+    {
+      "id": "official-17-7b011d14",
+      "prefectureId": 17,
+      "name": "兼六園",
+      "category": "公式"
+    },
+    {
+      "id": "official-18-0f0ee1fa",
+      "prefectureId": 18,
+      "name": "恐竜",
+      "category": "公式"
+    },
+    {
+      "id": "official-19-5eac954e",
+      "prefectureId": 19,
+      "name": "ぶどう",
+      "category": "公式"
+    },
+    {
+      "id": "official-20-da072cb8",
+      "prefectureId": 20,
+      "name": "信州オコジョ",
+      "category": "公式"
+    },
+    {
+      "id": "official-20-c5d84edc",
+      "prefectureId": 20,
+      "name": "信州りんご",
+      "category": "公式"
+    },
+    {
+      "id": "official-21-19038975",
+      "prefectureId": 21,
+      "name": "さるぼぼ",
+      "category": "公式"
+    },
+    {
+      "id": "official-21-e75fccd2",
+      "prefectureId": 21,
+      "name": "合掌造り",
+      "category": "公式"
+    },
+    {
+      "id": "official-22-b728d60a",
+      "prefectureId": 22,
+      "name": "いちご",
+      "category": "公式"
+    },
+    {
+      "id": "official-22-d6cd3214",
+      "prefectureId": 22,
+      "name": "うなぎ",
+      "category": "公式"
+    },
+    {
+      "id": "official-22-353197b5",
+      "prefectureId": 22,
+      "name": "お茶",
+      "category": "公式"
+    },
+    {
+      "id": "official-22-3be641ad",
+      "prefectureId": 22,
+      "name": "みかん",
+      "category": "公式"
+    },
+    {
+      "id": "official-22-c107cbf4",
+      "prefectureId": 22,
+      "name": "桜えび",
+      "category": "公式"
+    },
+    {
+      "id": "official-22-b2412862",
+      "prefectureId": 22,
+      "name": "次郎長",
+      "category": "公式"
+    },
+    {
+      "id": "official-22-85bb896f",
+      "prefectureId": 22,
+      "name": "富士山",
+      "category": "公式"
+    },
+    {
+      "id": "official-23-945e6a7e",
+      "prefectureId": 23,
+      "name": "しゃちほこ",
+      "category": "公式"
+    },
+    {
+      "id": "official-23-1e3b85f9",
+      "prefectureId": 23,
+      "name": "小倉トースト",
+      "category": "公式"
+    },
+    {
+      "id": "official-24-a14a5b9d",
+      "prefectureId": 24,
+      "name": "伊勢エビ",
+      "category": "公式"
+    },
+    {
+      "id": "official-24-7ac7ae9a",
+      "prefectureId": 24,
+      "name": "真珠",
+      "category": "公式"
+    },
+    {
+      "id": "official-25-62670552",
+      "prefectureId": 25,
+      "name": "信楽たぬき",
+      "category": "公式"
+    },
+    {
+      "id": "official-25-c2d541f3",
+      "prefectureId": 25,
+      "name": "忍者",
+      "category": "公式"
+    },
+    {
+      "id": "official-25-6d3d263e",
+      "prefectureId": 25,
+      "name": "琵琶湖",
+      "category": "公式"
+    },
+    {
+      "id": "official-25-ee0d37e0",
+      "prefectureId": 25,
+      "name": "彦根城",
+      "category": "公式"
+    },
+    {
+      "id": "official-26-7b0f7542",
+      "prefectureId": 26,
+      "name": "ニデック京都タワー",
+      "category": "公式"
+    },
+    {
+      "id": "official-26-986dddef",
+      "prefectureId": 26,
+      "name": "金閣寺",
+      "category": "公式"
+    },
+    {
+      "id": "official-26-4fb7bb2d",
+      "prefectureId": 26,
+      "name": "新選組",
+      "category": "公式"
+    },
+    {
+      "id": "official-26-bcf5d189",
+      "prefectureId": 26,
+      "name": "八ッ橋",
+      "category": "公式"
+    },
+    {
+      "id": "official-26-1dd32452",
+      "prefectureId": 26,
+      "name": "舞妓",
+      "category": "公式"
+    },
+    {
+      "id": "official-26-db1e66e2",
+      "prefectureId": 26,
+      "name": "伏見稲荷",
+      "category": "公式"
+    },
+    {
+      "id": "official-26-463a2f02",
+      "prefectureId": 26,
+      "name": "抹茶ソフト",
+      "category": "公式"
+    },
+    {
+      "id": "official-27-fdcf45ad",
+      "prefectureId": 27,
+      "name": "お笑い",
+      "category": "公式"
+    },
+    {
+      "id": "official-27-bc803a60",
+      "prefectureId": 27,
+      "name": "たこ焼",
+      "category": "公式"
+    },
+    {
+      "id": "official-27-f91e6e70",
+      "prefectureId": 27,
+      "name": "ミックス ジュース",
+      "category": "公式"
+    },
+    {
+      "id": "official-27-34a127c0",
+      "prefectureId": 27,
+      "name": "大阪の おばちゃん",
+      "category": "公式"
+    },
+    {
+      "id": "official-27-1ce19f3d",
+      "prefectureId": 27,
+      "name": "大阪城",
+      "category": "公式"
+    },
+    {
+      "id": "official-27-1b4f54d3",
+      "prefectureId": 27,
+      "name": "通天閣",
+      "category": "公式"
+    },
+    {
+      "id": "official-27-c5b5e889",
+      "prefectureId": 27,
+      "name": "通天閣記念 メダル",
+      "category": "公式"
+    },
+    {
+      "id": "official-28-2275b599",
+      "prefectureId": 28,
+      "name": "コウノトリ",
+      "category": "公式"
+    },
+    {
+      "id": "official-28-27526561",
+      "prefectureId": 28,
+      "name": "神戸セーラー",
+      "category": "公式"
+    },
+    {
+      "id": "official-28-509709d1",
+      "prefectureId": 28,
+      "name": "神戸ポートタワー",
+      "category": "公式"
+    },
+    {
+      "id": "official-28-f4dfab15",
+      "prefectureId": 28,
+      "name": "神戸中華街",
+      "category": "公式"
+    },
+    {
+      "id": "official-28-e003df57",
+      "prefectureId": 28,
+      "name": "淡路玉ねぎ",
+      "category": "公式"
+    },
+    {
+      "id": "official-28-b1d3cb24",
+      "prefectureId": 28,
+      "name": "姫路 千姫",
+      "category": "公式"
+    },
+    {
+      "id": "official-29-d1bed626",
+      "prefectureId": 29,
+      "name": "鹿",
+      "category": "公式"
+    },
+    {
+      "id": "official-29-2b2b6a3b",
+      "prefectureId": 29,
+      "name": "大仏",
+      "category": "公式"
+    },
+    {
+      "id": "official-30-4ba99c1e",
+      "prefectureId": 30,
+      "name": "パンダ",
+      "category": "公式"
+    },
+    {
+      "id": "official-30-cc725bae",
+      "prefectureId": 30,
+      "name": "みかん",
+      "category": "公式"
+    },
+    {
+      "id": "official-31-2a14802f",
+      "prefectureId": 31,
+      "name": "いなばの白うさぎ",
+      "category": "公式"
+    },
+    {
+      "id": "official-32-a2d0cff3",
+      "prefectureId": 32,
+      "name": "縁結び",
+      "category": "公式"
+    },
+    {
+      "id": "official-33-8fda1dab",
+      "prefectureId": 33,
+      "name": "桃から生まれた桃太郎",
+      "category": "公式"
+    },
+    {
+      "id": "official-33-8f5d2fdc",
+      "prefectureId": 33,
+      "name": "桃太郎",
+      "category": "公式"
+    },
+    {
+      "id": "official-34-3ca97187",
+      "prefectureId": 34,
+      "name": "お好み焼き",
+      "category": "公式"
+    },
+    {
+      "id": "official-34-384f83b3",
+      "prefectureId": 34,
+      "name": "しゃもじ",
+      "category": "公式"
+    },
+    {
+      "id": "official-34-ea332f29",
+      "prefectureId": 34,
+      "name": "もみじ饅頭",
+      "category": "公式"
+    },
+    {
+      "id": "official-34-1b6705bb",
+      "prefectureId": 34,
+      "name": "牡蠣",
+      "category": "公式"
+    },
+    {
+      "id": "official-34-485017c1",
+      "prefectureId": 34,
+      "name": "宮島の鹿",
+      "category": "公式"
+    },
+    {
+      "id": "official-34-c03e8668",
+      "prefectureId": 34,
+      "name": "尾道ラーメン",
+      "category": "公式"
+    },
+    {
+      "id": "official-35-3c8f8be4",
+      "prefectureId": 35,
+      "name": "ふく",
+      "category": "公式"
+    },
+    {
+      "id": "official-36-4837a004",
+      "prefectureId": 36,
+      "name": "渦潮",
+      "category": "公式"
+    },
+    {
+      "id": "official-37-69ae9a42",
+      "prefectureId": 37,
+      "name": "さぬきうどん",
+      "category": "公式"
+    },
+    {
+      "id": "official-38-7dfb9b8e",
+      "prefectureId": 38,
+      "name": "みかん",
+      "category": "公式"
+    },
+    {
+      "id": "official-39-94794dc8",
+      "prefectureId": 39,
+      "name": "坂本龍馬",
+      "category": "公式"
+    },
+    {
+      "id": "official-40-d15a41b4",
+      "prefectureId": 40,
+      "name": "あまおう",
+      "category": "公式"
+    },
+    {
+      "id": "official-40-d6e6101d",
+      "prefectureId": 40,
+      "name": "とんこつラーメン",
+      "category": "公式"
+    },
+    {
+      "id": "official-40-d911197a",
+      "prefectureId": 40,
+      "name": "にわか",
+      "category": "公式"
+    },
+    {
+      "id": "official-40-f7b64f57",
+      "prefectureId": 40,
+      "name": "北九州 バナナの叩き売り",
+      "category": "公式"
+    },
+    {
+      "id": "official-40-61fb676f",
+      "prefectureId": 40,
+      "name": "明太子",
+      "category": "公式"
+    },
+    {
+      "id": "official-41-06e14ad8",
+      "prefectureId": 41,
+      "name": "バルーン",
+      "category": "公式"
+    },
+    {
+      "id": "official-42-73748641",
+      "prefectureId": 42,
+      "name": "カステラ",
+      "category": "公式"
+    },
+    {
+      "id": "official-43-c65148db",
+      "prefectureId": 43,
+      "name": "すいか",
+      "category": "公式"
+    },
+    {
+      "id": "official-43-5d95dd45",
+      "prefectureId": 43,
+      "name": "熊本城",
+      "category": "公式"
+    },
+    {
+      "id": "official-43-ec44d464",
+      "prefectureId": 43,
+      "name": "辛子れんこん",
+      "category": "公式"
+    },
+    {
+      "id": "official-44-b623f12d",
+      "prefectureId": 44,
+      "name": "温泉",
+      "category": "公式"
+    },
+    {
+      "id": "official-45-0295b969",
+      "prefectureId": 45,
+      "name": "サーフィン",
+      "category": "公式"
+    },
+    {
+      "id": "official-45-e31a6b24",
+      "prefectureId": 45,
+      "name": "マンゴー",
+      "category": "公式"
+    },
+    {
+      "id": "official-46-ad7638bd",
+      "prefectureId": 46,
+      "name": "アマミノクロウサギ",
+      "category": "公式"
+    },
+    {
+      "id": "official-46-feba2d37",
+      "prefectureId": 46,
+      "name": "芋焼酎",
+      "category": "公式"
+    },
+    {
+      "id": "official-46-f0dca842",
+      "prefectureId": 46,
+      "name": "黒豚",
+      "category": "公式"
+    },
+    {
+      "id": "official-46-98ba86f2",
+      "prefectureId": 46,
+      "name": "桜島",
+      "category": "公式"
+    },
+    {
+      "id": "official-46-4ccba738",
+      "prefectureId": 46,
+      "name": "氷しろくま",
+      "category": "公式"
+    },
+    {
+      "id": "official-47-728669a8",
+      "prefectureId": 47,
+      "name": "シーサー",
+      "category": "公式"
+    },
+    {
+      "id": "official-47-1cdf8b5c",
+      "prefectureId": 47,
+      "name": "ジンベエザメ",
+      "category": "公式"
+    },
+    {
+      "id": "official-47-b34f734d",
+      "prefectureId": 47,
+      "name": "紅イモタルト",
+      "category": "公式"
+    },
+    {
+      "id": "official-47-de90e9af",
+      "prefectureId": 47,
+      "name": "首里城",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-e52d3b67",
+      "prefectureId": 99,
+      "name": "Dr.Yellow",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-c2e0b766",
+      "prefectureId": 99,
+      "name": "E7",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-9b15f26c",
+      "prefectureId": 99,
+      "name": "N700S",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-582d9bc2",
+      "prefectureId": 99,
+      "name": "アズレージョ",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-182fd7da",
+      "prefectureId": 99,
+      "name": "エッグタルト",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-534d2cdc",
+      "prefectureId": 99,
+      "name": "エッグワッフル",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-01cf2acc",
+      "prefectureId": 99,
+      "name": "カンガルー",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-4074c488",
+      "prefectureId": 99,
+      "name": "カンフー",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-322c8faa",
+      "prefectureId": 99,
+      "name": "キウイ",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-745b90e9",
+      "prefectureId": 99,
+      "name": "コアラ",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-e5cfc757",
+      "prefectureId": 99,
+      "name": "スキー",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-9c0a849f",
+      "prefectureId": 99,
+      "name": "スノボー",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-024d8f4f",
+      "prefectureId": 99,
+      "name": "セントポール",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-478d6671",
+      "prefectureId": 99,
+      "name": "パイロット",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-44ea57c5",
+      "prefectureId": 99,
+      "name": "はやぶさ",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-d187dce6",
+      "prefectureId": 99,
+      "name": "ビクトリアハーバー",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-4f5d05d9",
+      "prefectureId": 99,
+      "name": "温泉",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-5a3100f7",
+      "prefectureId": 99,
+      "name": "瀬戸内レモン",
+      "category": "公式"
+    },
+    {
+      "id": "official-99-1ccbded9",
+      "prefectureId": 99,
+      "name": "羊",
+      "category": "公式"
+    }
+  ]
+}

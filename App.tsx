@@ -6,6 +6,7 @@ import { PrefectureList } from './components/PrefectureList';
 import { CollectionProgress } from './components/CollectionProgress';
 import { suggestGoodsForPrefecture } from './services/geminiService';
 import { generateSQL } from './services/sqlExporter';
+import officialData from './data/official-goods.json';
 import { 
   MapPin, 
   Sparkles, 
@@ -38,10 +39,80 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
+
+/**
+ * 公式モチーフ一覧（data/official-goods.json、月次同期）とのマージ。
+ * 既存アイテム・所持状態は保持し、公式にあって一覧にないものだけ追加する。
+ * 表記ゆれ（八つ橋/八ッ橋、神戸セーラー/セーラー、花笠/花笠まつり等）は
+ * 正規化＋既知の接頭・接尾辞の除去で同一モチーフとして扱い、重複登録しない。
+ */
+const OFFICIAL_GOODS = officialData.items as GoodsType[];
+const DELETED_KEY = 'local-goods-deleted';
+
+const normalizeGoodsName = (name: string): string =>
+  name
+    .replace(/（[^）]*）/g, '')
+    .replace(/芋/g, 'いも')
+    .replace(/玉/g, 'たま')
+    .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+    .replace(/[ぁぃぅぇぉっゃゅょゎ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 1))
+    .replace(/[^\p{L}\p{N}]/gu, '');
+
+/**
+ * 地名の接頭辞・語尾の接尾辞を剥がして比べるための既知リスト。
+ * 汎用的な包含判定にすると「通天閣」と「通天閣記念メダル」のような
+ * 別モチーフまで同一視してしまうため、既知の表記ゆれだけを吸収する。
+ */
+const MOTIF_PREFIXES = [
+  '神戸', '東京', '信州', '姫路', '淡路', '横浜', '鎌倉',
+  '大涌谷', '箱根', '北九州', '瀬戸内',
+];
+const MOTIF_SUFFIXES = ['まつり', 'さま', '牛乳', '大聖堂跡'];
+
+const motifKey = (name: string): string => {
+  let key = normalizeGoodsName(name);
+  for (const prefix of MOTIF_PREFIXES) {
+    if (key.startsWith(prefix) && key.length > prefix.length) {
+      key = key.slice(prefix.length);
+      break;
+    }
+  }
+  for (const suffix of MOTIF_SUFFIXES) {
+    if (key.endsWith(suffix) && key.length > suffix.length) {
+      key = key.slice(0, -suffix.length);
+      break;
+    }
+  }
+  return key;
+};
+
+/** 同じ都道府県で、表記ゆれを含め同一モチーフとみなせるか */
+const isSameMotif = (a: GoodsType, b: GoodsType): boolean =>
+  a.prefectureId === b.prefectureId && motifKey(a.name) === motifKey(b.name);
+
+const loadDeletedIds = (): Set<string> => {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(DELETED_KEY) || '[]'));
+  } catch {
+    return new Set();
+  }
+};
+
+const mergeOfficialGoods = (base: GoodsType[], deleted: Set<string>): GoodsType[] => {
+  const merged = [...base];
+  for (const official of OFFICIAL_GOODS) {
+    if (deleted.has(official.id)) continue;
+    if (merged.some((g) => g.id === official.id || isSameMotif(g, official))) continue;
+    merged.push(official);
+  }
+  return merged;
+};
+
 const App: React.FC = () => {
   const [goods, setGoods] = useState<GoodsType[]>(() => {
     const saved = localStorage.getItem('local-goods-list');
-    return saved ? JSON.parse(saved) : INITIAL_GOODS;
+    const base: GoodsType[] = saved ? JSON.parse(saved) : INITIAL_GOODS;
+    return mergeOfficialGoods(base, loadDeletedIds());
   });
 
   const [collection, setCollection] = useState<Record<string, Record<CharacterType, boolean>>>(() => {
@@ -114,7 +185,7 @@ const App: React.FC = () => {
 
   const handleResetData = () => {
     if (window.confirm('すべてのデータを初期状態に戻しますか？この操作は取り消せません。')) {
-      setGoods(INITIAL_GOODS);
+      setGoods(mergeOfficialGoods(INITIAL_GOODS, new Set()));
       setCollection({});
       localStorage.clear();
       alert('データをリセットしました');
@@ -212,6 +283,16 @@ const App: React.FC = () => {
 
   const deleteGood = (id: string) => {
     if (window.confirm('このアイテムを削除しますか？')) {
+      // 公式アイテム（および表記ゆれで対応する公式アイテム）が
+      // 次回起動時のマージで復活しないよう、削除済みとして記録する
+      const target = goods.find(g => g.id === id);
+      if (target) {
+        const deleted = loadDeletedIds();
+        OFFICIAL_GOODS.forEach(o => {
+          if (o.id === id || isSameMotif(target, o)) deleted.add(o.id);
+        });
+        localStorage.setItem(DELETED_KEY, JSON.stringify([...deleted]));
+      }
       setGoods(prev => prev.filter(g => g.id !== id));
       setCollection(prev => {
         const next = { ...prev };
@@ -341,6 +422,18 @@ class MainActivity : AppCompatActivity() {
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
               <h3 className="text-lg font-bold mb-4 flex items-center gap-2"><MapPin size={20} className="text-indigo-600"/>地域選択</h3>
               <PrefectureList onSelect={setSelectedPrefecture} selectedId={selectedPrefecture?.id} stats={prefectureStats} />
+              <p className="mt-4 text-[10px] text-gray-400">
+                公式情報:{' '}
+                <a
+                  href={officialData.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-indigo-600"
+                >
+                  株式会社API「ご当地 ちいかわ」
+                </a>
+                （{officialData.updatedAt}取得・月次更新）
+              </p>
             </div>
           </div>
 

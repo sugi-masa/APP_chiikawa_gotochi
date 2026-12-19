@@ -12,7 +12,8 @@
     "lint": "tsc --noEmit",
     "cap:sync": "vite build && npx cap sync",
     "cap:open": "npx cap open android",
-    "icons": "node scripts/generate-icons.mjs"
+    "icons": "node scripts/generate-icons.mjs",
+    "sync:official": "node scripts/sync-official.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.2",
